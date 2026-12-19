@@ -8,8 +8,8 @@
 
 Este proyecto representa un restaurante mediante clases de programación
 orientada a objetos. Permite registrar productos y clientes, y mostrar la
-información almacenada en consola. `main.py` crea objetos de ejemplo y los
-registra en el servicio del restaurante.
+información almacenada en consola. `main.py` también presenta pedidos de
+ejemplo con el cliente, la mesa, los productos solicitados y el total a pagar.
 
 ## Estructura del proyecto
 
