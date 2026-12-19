@@ -1,37 +1,24 @@
 class Mascota:
-    """Representa una mascota y reúne sus datos con sus comportamientos."""
+    """Representa una mascota con nombre, especie y edad."""
 
     def __init__(self, nombre, especie, edad):
-        # Cada instancia conserva sus propios atributos.
         self.nombre = nombre.strip()
         self.especie = especie.strip()
         self.edad = edad
 
+    # Muestra los atributos de esta mascota.
     def mostrar_informacion(self):
-        """Presenta los atributos sin que el programa principal los formatee."""
-        print("\n" + "-" * 42)
-        print("          INFORMACIÓN DE LA MASCOTA")
-        print("-" * 42)
+        print("\n=== Información de la mascota ===")
         print(f"Nombre : {self.nombre}")
         print(f"Especie: {self.especie}")
         print(f"Edad   : {self.edad} años")
-        print("-" * 42)
 
+    # Muestra un sonido de ejemplo según la especie.
     def hacer_sonido(self):
-        """Muestra el sonido conocido de la especie o un mensaje general."""
-        sonidos = {
-            "perro": "guau",
-            "gato": "miau",
-            "ave": "pío",
-            "pájaro": "pío",
-            "vaca": "muuu",
-        }
+        sonidos = {"perro": "¡guau!", "gato": "¡miau!"}
         sonido = sonidos.get(self.especie.strip().lower())
 
         if sonido:
-            print(f"{self.nombre} hace: ¡{sonido}!")
+            print(f"{self.nombre} hace {sonido}")
         else:
-            print(
-                f"{self.nombre} hace un sonido característico "
-                f"de la especie {self.especie}."
-            )
+            print(f"{self.nombre} hace un sonido característico.")
