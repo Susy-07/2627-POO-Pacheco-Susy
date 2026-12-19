@@ -4,43 +4,52 @@ from servicios.restaurante import Restaurante
 
 
 def main():
-    # Se crea el restaurante y se preparan algunos datos de ejemplo.
+    # Se crea el servicio principal del restaurante.
     restaurante = Restaurante("Sabores de la Casa")
 
-    productos = (
-        Producto("Locro de papa", "Plato principal", 4.50),
-        Producto("Jugo de naranjilla", "Bebida", 1.75),
+    # Se crean los productos y se registran en el restaurante.
+    chancho = Producto("Chancho Hornado", "Plato fuerte", 4.00, "P01")
+    gallina = Producto("Gallina Criolla", "Plato fuerte", 6.00, "P02")
+    maracuya = Producto("Jugo de Maracuyá", "Bebida", 1.25, "P03")
+
+    restaurante.agregar_producto(chancho)
+    restaurante.agregar_producto(gallina)
+    restaurante.agregar_producto(maracuya)
+
+    # Se crea y registra un cliente distinto.
+    cliente = Cliente(
+        "Ana Rodríguez",
+        "0981234567",
+        "1712345678",
     )
-    clientes = (
-        Cliente("Ana López", "0991234567"),
-        Cliente("Luis Pérez", "0987654321"),
-    )
-    pedidos = (
-        (clientes[0], 3, (productos[0], productos[1])),
-        (clientes[1], 5, (productos[0],)),
-    )
+    restaurante.registrar_cliente(cliente)
 
-    # El servicio registra los objetos y muestra la información organizada.
-    for producto in productos:
-        restaurante.agregar_producto(producto)
+    mesa = 3
 
-    for cliente in clientes:
-        restaurante.registrar_cliente(cliente)
+    # Cada pedido se cuenta una sola vez, sin multiplicar los productos.
+    pedido = (chancho, gallina, maracuya)
+    cantidad_pedidos = len(pedido)
+    total = sum(producto.precio for producto in pedido)
 
-    restaurante.mostrar_productos()
-    restaurante.mostrar_clientes()
+    print("\n================= MENÚ DE LA CASA =================")
+    print(f"{'Producto':<24}{'Precio':>10}")
+    print("-" * 36)
+    for producto in restaurante.productos:
+        print(f"{producto.nombre:<24}$ {producto.precio:.2f}")
 
-    # Cada pedido relaciona un cliente, una mesa y los productos solicitados.
-    print("\nPedidos:")
-    for cliente, mesa, productos_pedidos in pedidos:
-        nombres_productos = ", ".join(
-            producto.nombre for producto in productos_pedidos
-        )
-        total = sum(producto.precio for producto in productos_pedidos)
-        print(f"- Cliente: {cliente.nombre}")
-        print(f"  Mesa: {mesa}")
-        print(f"  Plato(s): {nombres_productos}")
-        print(f"  Total a cancelar: ${total:.2f}")
+    print("\n================ DATOS DEL CLIENTE ================")
+    print(f"Nombre y apellido: {cliente.nombre}")
+    print(f"Número de cédula: {cliente.cedula}")
+    print(f"Número de teléfono: {cliente.telefono}")
+    print(f"Mesa: {mesa}")
+    print(f"Pedidos realizados: {cantidad_pedidos}")
+
+    print("\n================= PEDIDOS REALIZADOS =================")
+    for producto in pedido:
+        print(f"{producto.nombre:<24}$ {producto.precio:.2f}")
+
+    print("-" * 50)
+    print(f"{'VALOR A CANCELAR':<35}$ {total:.2f}")
 
 
 if __name__ == "__main__":
