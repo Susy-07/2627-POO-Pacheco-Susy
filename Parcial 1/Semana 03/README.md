@@ -6,8 +6,8 @@
 
 ## Descripción
 
-Los programas registran y muestran el nombre, la especie y la edad de mascotas
-usando dos enfoques de programación.
+Los programas muestran el nombre, la especie y la edad de una mascota usando
+dos enfoques. La versión tradicional también registra sexo, raza y color.
 
 - **Tradicional:** `tradicional.py` solicita los datos por teclado y utiliza
   funciones para registrar y mostrar la información. No define clases.
