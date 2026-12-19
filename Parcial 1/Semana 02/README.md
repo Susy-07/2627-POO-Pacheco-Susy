@@ -1,22 +1,22 @@
-# Semana 2: Clase Mascota
+# Semana 2: Clase Vehiculo
 
-## Descripción
+## Descripcion
 
-Este ejercicio introduce la programación orientada a objetos en Python mediante una clase llamada `Mascota`. La clase representa mascotas con un nombre, una especie y una edad.
+Este ejercicio representa vehiculos mediante la clase `Vehiculo` y practica los conceptos basicos de programacion orientada a objetos en Python.
 
 ## Conceptos practicados
 
-- Definición de una clase y su constructor `__init__`.
-- Uso de atributos de instancia: `nombre`, `especie` y `edad`.
-- Definición de métodos para presentar una mascota y aumentar su edad.
-- Creación y uso de varios objetos de una misma clase.
+- Definicion de la clase `Vehiculo` y su constructor `__init__`.
+- Atributos de instancia: `marca`, `modelo`, `anio` y `color`.
+- Metodos para mostrar la informacion y arrancar un vehiculo.
+- Creacion y uso de dos objetos diferentes.
 
-## Ejecución
+## Ejecucion
 
 Desde esta carpeta, ejecuta:
 
 ```bash
-python Mascota.py
+python Vehiculo.py
 ```
 
-El programa crea a Yolii, un perro de 3 años, y a Michi, un gato de 2 años. Presenta a cada mascota y después incrementa su edad en un año.
+El programa muestra la informacion de un Toyota Corolla y un Honda Civic, y simula que ambos arrancan.
