@@ -29,12 +29,15 @@ Semana 03/
 
 ## Ejecución
 
-Desde esta carpeta, ejecuta el programa que quieras probar:
+Desde esta carpeta, ejecuta el programa que quieras probar en una terminal:
 
 ```bash
 python programacion_tradicional/tradicional.py
 python programacion_poo/main.py
 ```
+
+El programa tradicional requiere que escribas los datos en la terminal cuando
+aparezca cada pregunta.
 
 El programa POO utiliza como ejemplos a Bruno (perro) y Shagii (gato).
 

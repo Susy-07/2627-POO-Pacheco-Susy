@@ -1,15 +1,25 @@
+def solicitar_dato(mensaje):
+    try:
+        return input(mensaje).strip()
+    except EOFError:
+        raise SystemExit(
+            "\nNo se recibieron datos. Ejecuta el programa desde una "
+            "terminal interactiva y responde las preguntas."
+        ) from None
+
+
 # Registra los datos de una mascota usando variables y funciones.
 def registrar_mascota():
     print("=== Registro de mascota ===")
-    nombre = input("Ingrese el nombre: ").strip()
-    especie = input("Ingrese la especie: ").strip()
-    sexo = input("Ingrese el sexo: ").strip()
-    raza = input("Ingrese la raza: ").strip()
-    color = input("Ingrese el color: ").strip()
+    nombre = solicitar_dato("Ingrese el nombre: ")
+    especie = solicitar_dato("Ingrese la especie: ")
+    sexo = solicitar_dato("Ingrese el sexo: ")
+    raza = solicitar_dato("Ingrese la raza: ")
+    color = solicitar_dato("Ingrese el color: ")
 
     while True:
         try:
-            edad = int(input("Ingrese la edad en años: "))
+            edad = int(solicitar_dato("Ingrese la edad en años: "))
             if edad < 0:
                 print("La edad no puede ser negativa.")
                 continue
